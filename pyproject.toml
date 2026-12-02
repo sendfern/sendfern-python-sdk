@@ -28,11 +28,7 @@ classifiers = [
 Homepage = "https://sendfern.com"
 Documentation = "https://sendfern.com/docs/sdks/python"
 "API reference" = "https://sendfern.com/docs/api"
-<<<<<<< Updated upstream
 Source = "https://github.com/sendfern/sendfern-python-sdk"
-=======
-Repository = "https://github.com/sendfern/sendfern-python-sdk"
->>>>>>> Stashed changes
 Issues = "https://github.com/sendfern/sendfern-python-sdk/issues"
 
 [tool.setuptools]
@@ -44,10 +40,7 @@ sendfern = ["py.typed"]
 [tool.ruff]
 # The SDK supports Python 3.10: keep pyupgrade from using newer features
 # (it turned timezone.utc into datetime.UTC, which 3.10 does not have).
-<<<<<<< Updated upstream
 line-length = 100
-=======
->>>>>>> Stashed changes
 target-version = "py310"
 
 [tool.ruff.lint]
