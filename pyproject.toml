@@ -4,12 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sendfern"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official Python client for the Sendfern email API"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "Sendfern", email = "support@sendfern.com" }]
+maintainers = [{ name = "Sendfern", email = "support@sendfern.com" }]
 dependencies = []
 keywords = ["sendfern", "email", "email-api", "transactional-email", "newsletter", "ses"]
 classifiers = [
@@ -26,7 +28,11 @@ classifiers = [
 Homepage = "https://sendfern.com"
 Documentation = "https://sendfern.com/docs/sdks/python"
 "API reference" = "https://sendfern.com/docs/api"
+<<<<<<< Updated upstream
 Source = "https://github.com/sendfern/sendfern-python-sdk"
+=======
+Repository = "https://github.com/sendfern/sendfern-python-sdk"
+>>>>>>> Stashed changes
 Issues = "https://github.com/sendfern/sendfern-python-sdk/issues"
 
 [tool.setuptools]
@@ -38,7 +44,10 @@ sendfern = ["py.typed"]
 [tool.ruff]
 # The SDK supports Python 3.10: keep pyupgrade from using newer features
 # (it turned timezone.utc into datetime.UTC, which 3.10 does not have).
+<<<<<<< Updated upstream
 line-length = 100
+=======
+>>>>>>> Stashed changes
 target-version = "py310"
 
 [tool.ruff.lint]

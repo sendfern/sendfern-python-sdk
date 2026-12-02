@@ -16,7 +16,7 @@ from datetime import datetime
 from typing import Any
 
 __all__ = ["Sendfern", "SendfernError", "verify_webhook"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 DEFAULT_BASE_URL = "https://api.sendfern.com"
 
 
