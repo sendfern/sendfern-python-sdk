@@ -16,7 +16,6 @@ from sendfern import Sendfern, SendfernError, verify_webhook
 SEEN = []
 HANDLER = {"fn": lambda req: (200, {})}
 
-
 class _Handler(BaseHTTPRequestHandler):
     def _do(self):
         length = int(self.headers.get("Content-Length") or 0)
