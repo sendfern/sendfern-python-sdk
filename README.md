@@ -52,6 +52,7 @@ API before your domain is ready.
 | `templates` | `create`, `list`, `get`, `update`, `remove`, `render(id, variables)` |
 | `audiences`, `contacts` | create, list, get, update, remove; `contacts.upsert(audience_id, email=..., first_name=...)` |
 | `broadcasts` | create, list, get, update, remove, `checks`, `send(id, scheduled_at=...)`, `cancel`, `test(id, to)` |
+| `sections` | create, list, get, remove (newsletter blocks saved for reuse) |
 | `suppressions`, `webhooks`, `api_keys` | the same operations as the API |
 | `stats(from_=..., to=..., ...)`, `usage()` | sending statistics and plan usage |
 

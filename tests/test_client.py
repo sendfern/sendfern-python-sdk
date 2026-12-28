@@ -65,6 +65,19 @@ class ClientTests(unittest.TestCase):
         self.sk.domains.list()
         self.assertEqual(SEEN[-1]["headers"]["User-Agent"], f"sendfern-python/{version}")
 
+    def test_saved_sections(self):
+        HANDLER["fn"] = lambda req: (204, None) if req["method"] == "DELETE" else (200, {"id": "sec_1"})
+        blocks = [{"type": "heading", "text": "Hi", "level": 1}]
+        self.sk.sections.create(name="Header", blocks=blocks)
+        self.sk.sections.list(limit=5)
+        self.sk.sections.get("sec_1")
+        self.assertIsNone(self.sk.sections.remove("sec_1"))
+        self.assertEqual([(r["method"], r["path"]) for r in SEEN], [
+            ("POST", "/v1/sections"), ("GET", "/v1/sections?limit=5"),
+            ("GET", "/v1/sections/sec_1"), ("DELETE", "/v1/sections/sec_1"),
+        ])
+        self.assertEqual(SEEN[0]["body"], {"name": "Header", "blocks": blocks})
+
     def test_stats_accepts_from_(self):
         HANDLER["fn"] = lambda req: (200, {"totals": {}, "series": []})
         self.sk.stats(from_="2026-11-01", to="2026-11-25")

@@ -16,7 +16,7 @@ from datetime import datetime
 from typing import Any
 
 __all__ = ["Sendfern", "SendfernError", "verify_webhook"]
-__version__ = "0.1.1"
+__version__ = "0.1.3"
 DEFAULT_BASE_URL = "https://api.sendfern.com"
 
 
@@ -167,6 +167,22 @@ class Broadcasts(_Crud):
         return self._c.request("POST", f"{self.path}/{_q(id)}/test", {"to": to})
 
 
+class Sections(_Resource):
+    """Saved sections: newsletter blocks kept for reuse. They have no update."""
+
+    def create(self, name: str, blocks: list[dict]) -> dict:
+        return self._c.request("POST", "/v1/sections", {"name": name, "blocks": blocks})
+
+    def list(self, **params) -> dict:
+        return self._c.request("GET", _with_query("/v1/sections", params))
+
+    def get(self, id: str) -> dict:
+        return self._c.request("GET", f"/v1/sections/{_q(id)}")
+
+    def remove(self, id: str) -> None:
+        return self._c.request("DELETE", f"/v1/sections/{_q(id)}")
+
+
 class Suppressions(_Resource):
     def create(self, email: str) -> dict:
         return self._c.request("POST", "/v1/suppressions", {"email": email})
@@ -225,6 +241,7 @@ class Sendfern:
         self.audiences = Audiences(self)
         self.contacts = Contacts(self)
         self.broadcasts = Broadcasts(self)
+        self.sections = Sections(self)
         self.suppressions = Suppressions(self)
         self.webhooks = Webhooks(self)
         self.api_keys = ApiKeys(self)
